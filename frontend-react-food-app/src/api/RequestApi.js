@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BASE_URL = process.env.REACT_APP_BASE_URL || "http://localhost:3002";
+const BASE_URL = process.env.REACT_APP_BASE_URL || "http://localhost:3000";
+// const BASE_URL = "http://localhost:3001";
+
 
 
 //create api get token
@@ -20,7 +22,7 @@ class RequestApi {
         return (await axios({ url, method, data, params, headers })).data;
       } catch (err) {
         console.error("API Error:", err.response);
-        let message = err.response.data.error.message;
+        let message = err.response?.data?.error?.message || err.message;
         throw Array.isArray(message) ? message : [message];
       }
     }
@@ -55,7 +57,7 @@ class RequestApi {
 
 
   static async add(data) {
-    let URL ="http://localhost:3002"
+    let URL ="http://localhost:3000"
     let res = await axios.post(`${URL}/meals`, {
       id: data.id,
       meal: data.meal,
@@ -94,7 +96,7 @@ class RequestApi {
   // }
 
 static async getMealById(id) {
-  const result = await axios.get(`http://localhost:3002/meals/${id}`)
+  const result = await axios.get(`http://localhost:3000/meals/${id}`)
   return result.data;
 }
 
@@ -108,17 +110,17 @@ static async getMealById(id) {
 
   //to get reviews by meal id
   static async getReviewsByMealId(id){
-    const result = await axios.get(`http://localhost:3002/reviews/${id}`)
+    const result = await axios.get(`http://localhost:3000/reviews/${id}`)
     // let result = await this.request(`reviews/${id}`);
     return result.data;
   }
-  //add reviews
+  //add reviews1
   // static async review(data){
   //   let res = await this.request(`reviews`, data, "post");
   //   return res.token;
   // }
   // static async addReview(data) {
-  //   let url ="http://localhost:3002"
+  //   let url ="http://localhost:3000"
   //   let res = await axios.post(`${url}/reviews`, {
   //     meal_id: data.meal_id,
   //     review: data.review,
@@ -129,7 +131,7 @@ static async getMealById(id) {
   // }
 
   static async addReview(data, id) {
-    let url ="http://localhost:3002"
+    let url ="http://localhost:3000"
     let res = await axios.post(`${url}/meals/${id}/reviews`, {
       meal_id: data.meal_id,
       review: data.review,
@@ -139,14 +141,9 @@ static async getMealById(id) {
     return res.token;
   }
 
-  //click to like btn
-  static async likeMeal(username, id) {
-    await this.request(`users/${username}/meals/${id}`, {}, "post");
+  static async setMealLike(id, liked) {
+    return this.request(`meals/${liked ? "like" : "unlike"}/${id}`, {}, "put");
   }
+}
 
-
-
-
-  }
-
-  export default RequestApi;
+export default RequestApi;

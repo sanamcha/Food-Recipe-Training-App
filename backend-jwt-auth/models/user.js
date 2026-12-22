@@ -203,8 +203,16 @@ class User {
 
     await db.query(
           `INSERT INTO likes (meal_id, username)
-           VALUES ($1, $2)`,
+           VALUES ($1, $2)
+           ON CONFLICT (username, meal_id) DO NOTHING`,
         [mealId, username]);
+  }
+
+  static async unlikeMeal(username, mealId) {
+    await db.query(
+      "DELETE FROM likes WHERE username = $1 AND meal_id = $2",
+      [username, mealId]
+    );
   }
 }
 

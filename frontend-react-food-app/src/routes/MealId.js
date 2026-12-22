@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Ingredients from "../components/Ingredients";
 import { isEmpty } from "../common/Helper";
 import ReactPlayer from "react-player/youtube";
@@ -13,38 +13,30 @@ const MealId = () => {
     let { id } = useParams();
 
     useEffect(() => {
-        const mealDetails = async () => {
-            console.debug("mealDetails=", mealDetails)
-
-            let mealId = await getMealDetails(id);
-            setMeal(mealId.meals[0]);
-            getMoreData();
-            
-        };
-        mealDetails();
-    }, [meal]);
-
-
-    const getMoreData = async () => {
-        let moreData = [];
-        let i = 1;
-        for(i; i<=10; i++) {
-            const item = {
-                name : meal[`strIngredient${i}`],
-                measure : meal[`strMeasure${i}`],
-                image : getIngredientImage(meal[`strIngredient${i}`]), 
-            };
-            moreData.push(item);
-            i += 1;
-        }
-        return setIngredients(moreData);
-    };
+        let active = true;
+        getMealDetails(id).then(({ meals }) => {
+            if (!active || !meals?.[0]) return;
+            const recipe = meals[0];
+            setMeal(recipe);
+            const items = [];
+            for (let i = 1; i <= 20; i++) {
+                const name = recipe[`strIngredient${i}`]?.trim();
+                if (name) items.push({
+                    name,
+                    measure: recipe[`strMeasure${i}`],
+                    image: getIngredientImage(name)
+                });
+            }
+            setIngredients(items);
+        });
+        return () => { active = false; };
+    }, [id]);
 
     return (
         <div className= "container">
             <div className="row">
                 {!isEmpty(meal) ? (
-                    <div className="col s12">
+                    <div className="col s12" >
                         <h4 className="center-align">{meal.strMeal}</h4>
                         <img
                         src={meal.strMealThumb} 

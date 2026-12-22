@@ -8,6 +8,7 @@ const express = require("express");
 const { BadRequestError } = require("../expressError");
 const { ensureAdmin, ensureLoggedIn, ensureCorrectUserOrAdmin } = require("../middleware/auth");
 const Meal = require("../models/meal");
+const User = require("../models/user");
 const Review = require("../models/review")
 const mealNewSchema = require("../schemas/mealNew.json");
 const mealUpdateSchema = require("../schemas/mealUpdate.json");
@@ -137,48 +138,25 @@ router.patch("/:id",  async function (req, res, next) {
 });
 
 
-//like the post
-router.put('/like/:id', async function(req, res, next) {
-  try{
-    const meal = await Meal.get(req.params.id);
-
-    //to check the meal has already been liked
-    if(meal.likes.filter(like => like.user.toString()=== req.user.id).length > 0){
-      return res.status(400).json({ msg: "Meals already been liked"});
+function setLike(liked) {
+  return async (req, res, next) => {
+    try {
+      const id = Number(req.params.id);
+      if (!Number.isInteger(id) || id < 1 || id > 2147483647) {
+        throw new BadRequestError("Invalid meal ID");
+      }
+      const { username } = res.locals.user;
+      if (liked) await User.likeToMeal(username, id);
+      else await User.unlikeMeal(username, id);
+      return res.json({ mealId: id, liked });
+    } catch (err) {
+      return next(err);
     }
-      meal.likes.unshift({ user: req.user.id });
-      await meal.save();
-      res.json(meal.likes);
-    
-  }catch (err){
-    return next(err);
-  }
-});
+  };
+}
 
-//to unlike meal post
-router.put('/unlike/:id', async function(req, res, next) {
-  try{
-    const meal = await Meal.get(req.params.id);
-
-    //to check the meal has already been liked
-    if(meal.likes.filter(like => like.user.toString()=== req.user.id).length === 0){
-      return res.status(400).json({ msg: "Meals has not yet  been liked"});
-    }
-
-    //get remove idx
-    const removeIdx = meal.likes.map(like => like.user.toString()).indexOf(req.user.id);
-
-      meal.likes.splice(removeIdx, 1);
-
-      await meal.save();
-      res.json(meal.likes);
-    
-  }catch (err){
-    return next(err);
-  }
-})
-
-
+router.put("/like/:id", ensureLoggedIn, setLike(true));
+router.put("/unlike/:id", ensureLoggedIn, setLike(false));
 
 // DELETE /  =>  { deleted: id }
 

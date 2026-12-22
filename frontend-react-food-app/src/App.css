@@ -1,14 +1,142 @@
-.App {
-  text-align: center;
+.shell, .App > div {
+  width: min(90%, 1240px);
+  margin: auto;
 }
-
-.Homepage {
-  height: calc(100vh - 150px);
+.App > div { padding: 32px 0 76px; overflow-wrap: anywhere; }
+.App .shell { width: 100%; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.mast, #links, .account, .brand, .section-title, footer .shell, .slides {
   display: flex;
   align-items: center;
+  gap: clamp(16px, 2.3vw, 38px);
 }
-
-
-
-
-
+.App .mast { width: min(90%, 1240px); min-height: 82px; font-weight: 550; font-size: .94rem; }
+.brand { font: bold 30px var(--display); gap: 9px; letter-spacing: -1.3px; margin-right: 3vw; }
+.brand svg, .section-title a { color: var(--accent); }
+#links { flex: 1; }
+.account { margin-left: auto; }
+.menu { display: none; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #102f26;
+  border-radius: 28px;
+  color: white;
+}
+.cover, .hero::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.cover { object-fit: cover; width: 62%; left: auto; z-index: -2; }
+.hero::before {
+  content: "";
+  background: linear-gradient(90deg,#102f26 38%,rgba(16,47,38,.93) 43%,transparent 72%),
+              linear-gradient(0deg,#06181399,transparent 32%);
+}
+.intro { padding: clamp(42px, 4vw, 62px) 5%; }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: #ffbf91; text-transform: uppercase; font-weight: 700; letter-spacing: .16em; font-size: .74rem; }
+.eyebrow::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+.hero h1 { font-size: clamp(48px, 5.5vw, 80px); line-height: 1.02; margin: 18px 0; }
+.hero em { color: #ffc194; }
+.hero p { color: #eff2eb; margin-bottom: 28px; font-size: 1.06rem; }
+.hero form {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 40px;
+  padding: 6px 6px 6px 20px;
+  width: min(48%, 490px);
+  gap: 12px;
+  color: #53655d;
+}
+.hero input { border: none; flex: 1; min-width: 0; outline: none; }
+.hero form:focus-within { box-shadow: 0 0 0 4px #ffc194; }
+.slides { position: absolute; bottom: 26px; right: 3%; gap: 9px; }
+.slides a, .slides button {
+  border-radius: 32px;
+  background: #10241dc9;
+  color: white;
+  border: 1px solid #ffffff66;
+  height: 42px;
+  display: grid;
+  place-items: center;
+}
+.slides a { padding: 0 17px; font-size: .9rem; font-weight: 600; }
+.slides button { width: 42px; font-size: 21px; }
+.slides a:hover, .slides button:hover { background: var(--ink); }
+.section-title { margin: 44px 0 22px; justify-content: space-between; }
+.section-title h2 { margin: 0; }
+.section-title a { font-size: .95rem; font-weight: 600; }
+.section-title span { font-size: 21px; vertical-align: middle; }
+.recipe-grid, .Categories, .ingredients {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 22px;
+  width: 100%;
+}
+.photo { position: relative; overflow: hidden; border-radius: 18px; background: #ebece3; }
+.photo img { display: block; width: 100%; aspect-ratio: 1.35; object-fit: cover; }
+.photo span { position: absolute; top: 14px; left: 14px; background: var(--paper); color: var(--ink); border-radius: 20px; font-size: .76rem; padding: 4px 12px; font-weight: 650; }
+.recipe h3 { font-size: 1.45rem; margin: 15px 0 3px; }
+.recipe small { color: #59685f; font-size: .88rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo img { transition: transform .3s ease; }
+  .recipe:hover img { transform: scale(1.045); }
+}
+.Categories > div, .ingredients > div { padding: 16px; background: white; border-radius: 18px; text-align: center; }
+.Categories hr { display: none; }
+.categories-item { margin: 0; font-weight: 600; }
+.ingredients img { max-height: 110px; }
+.randomMeals, .center-align { text-align: center; }
+.randomMeals, .row { margin-bottom: 28px; }
+.col.s12 > img { width: min(100%, 480px); display: block; margin: 20px auto; border-radius: 22px; }
+.col.s12 > p { max-width: 720px; text-align: left; margin: auto; line-height: 1.85; white-space: pre-line; }
+.player-wrapper { max-width: 780px; margin: auto; }
+.LikeMeal img, button img { width: 22px; }
+footer { background: var(--ink); color: white; margin-top: auto; font-size: .9rem; }
+footer .shell { padding: 32px 0; flex-wrap: wrap; }
+footer strong { margin-right: auto; }
+footer img { width: 46px; height: 46px; object-fit: cover; border-radius: 50%; }
+footer a:hover { color: #ffc194; }
+@media (max-width: 1150px) {
+  .mast { flex-wrap: wrap; justify-content: space-between; padding: 16px 0; }
+  .menu { display: block; background: white; border: 1px solid var(--line); border-radius: 24px; color: inherit; padding: 8px 18px; }
+  #links { display: none; }
+  #links.expanded { display: flex; flex-basis: 100%; flex-wrap: wrap; }
+  .account { flex-wrap: wrap; }
+}
+@media (max-width: 950px) {
+  .recipe-grid, .Categories, .ingredients { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .hero p { max-width: 45%; }
+  .hero form { width: 55%; }
+  .slides { bottom: 10px; }
+}
+@media (max-width: 760px) {
+  .App > div { padding: 18px 0 42px; }
+  .App .mast { min-height: 68px; }
+  .account { margin: 0; }
+  .hero { border-radius: 20px; padding-bottom: 195px; }
+  .cover { inset: auto 0 0; width: 100%; height: 250px; }
+  .hero::before { background: linear-gradient(0deg,#07181388,transparent 110px,#102f26 250px); }
+  .intro { padding: 28px 6% 0; }
+  .hero h1 { font-size: clamp(34px, 10.7vw, 54px); }
+  .hero p { max-width: none; font-size: .95rem; margin-bottom: 18px; }
+  .hero form { width: 100%; padding-left: 12px; gap: 5px; }
+  .hero .btn { padding: 9px 14px; }
+  .eyebrow { font-size: .62rem; }
+  .slides { bottom: 16px; right: 5%; left: 5%; justify-content: end; }
+  .slides a { padding: 0 10px; }
+  .section-title { margin: 28px 0 16px; gap: 6px; }
+  .section-title a { font-size: .81rem; }
+  .recipe-grid, .Categories, .ingredients { gap: 20px 12px; }
+  .photo { border-radius: 13px; }
+  .photo img { aspect-ratio: 1; }
+  .photo span { top: 8px; left: 8px; padding: 3px 8px; font-size: .68rem; }
+  .recipe h3 { font-size: 1.15rem; margin-top: 10px; }
+  .recipe small { font-size: .78rem; }
+  footer strong, footer details { width: 100%; }
+}
+.LikeMeal .btn { color: var(--ink); border-color: var(--ink); }
+.LikeMeal .btn:hover, .LikeMeal .btn[aria-pressed="true"] { background: var(--ink); color: white; }
+.LikeMeal img { margin-right: 5px; }
+.LikeMeal [role="alert"] { color: var(--accent); }
+.post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.post-actions .LikeMeal { margin-right: auto; }

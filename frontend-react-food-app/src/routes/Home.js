@@ -1,28 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import Meals from "../components/Meals";
-import MealData from "../api/db";
-import "../App.css";
+import recipes from "../api/db";
 
-const Home = () => {
-    
-    return (
-        <div>
-        <div className="center-align">
-                <h4>
-                     The Best Meal Collection
-                </h4>
-                <div className="container">
-                <div >
-                   <div >
-                    <Meals meals={ MealData } />
-                   </div>
-                </div>
-                </div> 
-            
-        </div>    
-          
-        </div>
-    );
+export default function Home() {
+  return <main className="shell"><h1>All recipes</h1><Meals meals={recipes}/></main>;
 }
-
-export default Home;

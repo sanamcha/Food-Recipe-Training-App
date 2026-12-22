@@ -4,7 +4,7 @@ import MealDetail from "./MealDetail";
 
 const Meals = ({ meals }) => {
     return (
-        <div className="row">
+        <div className="recipe-grid">
             {meals.map((meal => (
                 <MealDetail key={ meal.idMeal } meal={meal} />
             )))}

@@ -35,7 +35,7 @@ function PostMealDetail(){
              <img src ={meal.image}
                     alt = {meal} />
                     <hr></hr>
-             <LikeMeal />       
+             <div className="mb-3"><LikeMeal key={meal.id} mealId={meal.id} /></div>
              <div className="row center-align">
                 <div className="col s12">
                     <h4>Demo Video :</h4>

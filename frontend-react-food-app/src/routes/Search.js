@@ -35,7 +35,7 @@ const Search = () => {
           </div>
         )}
       </div>
-      <div className="row container">
+      <div className="container mt-4">
         <Meals meals={meals} />
       </div>
     </div>

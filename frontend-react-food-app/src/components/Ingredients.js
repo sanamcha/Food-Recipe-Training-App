@@ -5,8 +5,7 @@ import IngredientDetail from "./IngredientDetail";
 const Ingredients =({ingredients}) => {
     
     return (
-        <div>
-            <h1>Ingredients</h1>
+        <div className="ingredients">
          
           {ingredients.map((ingredient, i) => 
             (

@@ -1,5 +1,6 @@
 import React from "react";
-import { Switch, Route, Redirect } from "react-router-dom";
+import { Switch, Route, Redirect, Routes } from "react-router-dom";
+
 import Homepage from "../components/Homepage";
 import Home from "./Home";
 import RandomMeal from "./RandomMeal";
@@ -28,11 +29,11 @@ function Router({ login, signup, meals, setMeals, add, reviews, addReviews }) {
 
     return (
         <div>
-            <Switch>
-                <Route exact path="/"><Homepage /></Route>
+            <Switch>   
+                <Route exact path="/" ><Homepage /></Route>
                 <Route exact path="/home"><Home /></Route>
                 <Route exact path="/categories"><Categories /></Route>
-                <Route exact path="/random"><RandomMeal /></Route>
+                <Route exact path="/random" ><RandomMeal /></Route> 
                 
                 {/* <Route exact path="/meals"><PostMealList meals={meals}  setMeals={setMeals}/></Route> */}
                 <Route exact path="/meals"><PostMealList /></Route>
@@ -68,6 +69,7 @@ function Router({ login, signup, meals, setMeals, add, reviews, addReviews }) {
 
 
                 <Redirect to="/" />
+               
             </Switch>
         </div>
     );

@@ -26,8 +26,8 @@ const Categories = () => {
             {categories.map(c => (
                 <div>
                     <Link to = {`/search/q=${c.category}?`}><img src={c.image}
-                        alt={c.category} />
-                        <p><span>{c.category}</span></p> 
+                        alt={c.category} className="categories-item" />
+                        <p className="categories-item"><span>{c.category}</span></p> 
                     </Link>
                     
                    <hr></hr>  

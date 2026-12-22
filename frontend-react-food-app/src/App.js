@@ -9,7 +9,8 @@ import './App.css';
 import RequestApi from "./api/RequestApi";
 import UserContext from "./users/UserContext";
 import useLocalStorage from "./hooks/useLocalStorage";
-import jwt from "jsonwebtoken";
+// import jwt from "jsonwebtoken";
+import { jwtDecode } from "jwt-decode";
 
 
 //storing token in local-storage
@@ -24,35 +25,32 @@ const App = () => {
 
   const [meals, setMeals] = useState([]);
   const [reviews, setReviews] = useState([]);
-  const [likeIds, setLikeIds] = useState(new Set([]));
-
-  console.debug("App", "infoLoaded=", infoLoaded, 
-  "currentUser=", currentUser, "token=", token);
-
-
   useEffect(function loadUser(){
+    let active = true;
     async function getCurrentUser(){
       if(token) {
         try{
-          let { username } = jwt.decode(token);
+          // let { username } = jwt.decode(token);
+          const { username } = jwtDecode(token);
           RequestApi.token = token;
           let currentUser = await RequestApi.getCurrentUser(username);
-          setCurrentUser(currentUser);
-          setLikeIds(new Set(currentUser.likes));
+          if (active) setCurrentUser(currentUser);
           
         } catch (err) {
           console.error("loadUser: problem loading....", err)
-          setCurrentUser(null);
+          if (active) setCurrentUser(null);
         }  
       }
-      setInfoLoaded(true);
+      if (active) setInfoLoaded(true);
     }
     setInfoLoaded(false);
     getCurrentUser();
+    return () => { active = false; };
   }, [token]);
 
 //handle for logout
 function logout(){
+  RequestApi.token = null;
   setCurrentUser(null);
   setToken(null);
 }
@@ -123,16 +121,16 @@ async function addReviews(addData) {
     return { success: false, errors };
   }
 }
-//to check meals liked
-function hasLiked(id){
-  return likeIds.has(id);
-}
-
-//like to meal
-function likes(id) {
-  if(hasLiked(id)) return;
-  RequestApi.likeMeal(currentUser.username, id);
-  setLikeIds(new Set([...likeIds, id]));
+async function setMealLike(id, liked) {
+  const username = currentUser.username;
+  const result = await RequestApi.setMealLike(id, liked);
+  setCurrentUser(user => {
+    if (user?.username !== username) return user;
+    const likes = new Set(user.likes);
+    if (result.liked) likes.add(result.mealId);
+    else likes.delete(result.mealId);
+    return { ...user, likes: [...likes] };
+  });
 }
 
 if(!infoLoaded) return <h1>Loading.......</h1>
@@ -141,7 +139,7 @@ if(!infoLoaded) return <h1>Loading.......</h1>
       <BrowserRouter>
         
         <UserContext.Provider
-            value={{ currentUser, setCurrentUser, hasLiked, likes }} >
+            value={{ currentUser, setCurrentUser, setMealLike }} >
         <div className="App">
         <Navigation logout={logout} />
         <Router login={login} signup={signup} meals={meals} setMeals={setMeals} add={add} reviews={reviews} addReviews={addReviews} />

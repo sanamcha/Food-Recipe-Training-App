@@ -8,7 +8,7 @@ const MealData = [
                    "strDrinkAlternate": null,
                    "strCategory": "Dessert",
                    "strArea": "British",
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/wyrqqq1468233628.jpg",
+                   "strMealThumb": "/meals/wyrqqq1468233628.jpg",
                    "strTags": "Tart,Baking,Alcoholic",
                    "strYoutube": "https://www.youtube.com/watch?v=1ahpSTf_Pvk"
                
@@ -20,7 +20,7 @@ const MealData = [
                    "strCategory": "Dessert",
                    "strArea": "British",
                
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/xqwwpy1483908697.jpg",
+                   "strMealThumb": "/meals/xqwwpy1483908697.jpg",
                    "strTags": "Pudding,Brunch",
                    "strYoutube": "https://www.youtube.com/watch?v=Vz5W1-BmOE4"
                
@@ -31,7 +31,7 @@ const MealData = [
                    "strDrinkAlternate": null,
                    "strCategory": "Beef",
                    "strArea": "British",
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/vvpprx1487325699.jpg",
+                   "strMealThumb": "/meals/vvpprx1487325699.jpg",
                    "strTags": "Meat,Stew",
                    "strYoutube": "https://www.youtube.com/watch?v=FS8u1RBdf6I"
                },
@@ -42,7 +42,7 @@ const MealData = [
                    "strCategory": "Vegetarian",
                    "strArea": "Indian",
                
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/urtpqw1487341253.jpg",
+                   "strMealThumb": "/meals/urtpqw1487341253.jpg",
                    "strTags": "Spicy,Bun,Calorific",
                    "strYoutube": "https://www.youtube.com/watch?v=-84Zz2EP4h4"
                
@@ -54,7 +54,7 @@ const MealData = [
                    "strCategory": "Beef",
                    "strArea": "American",
                
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/ursuup1487348423.jpg",
+                   "strMealThumb": "/meals/ursuup1487348423.jpg",
                    "strTags": "Meat",
                    "strYoutube": "https://www.youtube.com/watch?v=gh48wM6bPWQ"
 
@@ -66,7 +66,7 @@ const MealData = [
                    "strDrinkAlternate": null,
                    "strCategory": "Beef",
                    "strArea": "British",
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/ssrrrs1503664277.jpg",
+                   "strMealThumb": "/meals/ssrrrs1503664277.jpg",
                    "strTags": "MainMeal",
                    "strYoutube": "https://www.youtube.com/watch?v=2l3-dBdNehY"
 
@@ -78,7 +78,7 @@ const MealData = [
                    "strCategory": "Chicken",
                    "strArea": "Indian",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/wyxwsp1486979827.jpg",
+                   "strMealThumb": "/meals/wyxwsp1486979827.jpg",
                    "strTags": null,
                    "strYoutube": "https://www.youtube.com/watch?v=IO0issT0Rmc"
        
@@ -90,7 +90,7 @@ const MealData = [
                    "strCategory": "Chicken",
                    "strArea": "Chinese",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/1529446352.jpg",
+                   "strMealThumb": "/meals/1529446352.jpg",
                    "strTags": null,
                    "strYoutube": "https://www.youtube.com/watch?v=kqEfk801E94"
        
@@ -103,7 +103,7 @@ const MealData = [
                    "strCategory": "Chicken",
                    "strArea": "Japanese",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/tyywsw1505930373.jpg",
+                   "strMealThumb": "/meals/tyywsw1505930373.jpg",
        
                    "strYoutube": "https://www.youtube.com/watch?v=XivddFddthc",
                },
@@ -115,7 +115,7 @@ const MealData = [
                    "strCategory": "Seafood",
                    "strArea": "British",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/ysxwuq1487323065.jpg",
+                   "strMealThumb": "/meals/ysxwuq1487323065.jpg",
                    "strTags": "Fish,Pie,Breakfast,Baking",
                    "strYoutube": "https://www.youtube.com/watch?v=2sX4fCgg-UI"
        
@@ -127,7 +127,7 @@ const MealData = [
                    "strCategory": "Seafood",
                    "strArea": "Portuguese",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/a15wsa1614349126.jpg",
+                   "strMealThumb": "/meals/a15wsa1614349126.jpg",
                    "strTags": null,
                    "strYoutube": "https://www.youtube.com/watch?v=YXUZHK2PrV8"
        
@@ -139,7 +139,7 @@ const MealData = [
                    "strCategory": "Seafood",
                    "strArea": "British",
        
-                   "strMealThumb": "https://www.themealdb.com/images/media/meals/spswqs1511558697.jpg",
+                   "strMealThumb": "/meals/spswqs1511558697.jpg",
                    "strTags": "Fish,Seafood,Dairy,Pie",
                    "strYoutube": "https://www.youtube.com/watch?v=Ds1Jb8H5Sg8"
        

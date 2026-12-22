@@ -1,122 +1,46 @@
-
-import React, { useContext, useState, useEffect } from "react";
-import { Link, NavLink, useHistory } from "react-router-dom";
+import React, { useContext, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import UserContext from "../users/UserContext";
-import M from "materialize-css";
-import homeIcon from "../components/img/home.png"
 
-
-
-//Nav bar site which shows up on every page.
-
-function Navigation({ logout }) {
-    const { currentUser } = useContext(UserContext);
-
-    const [search, setSearch] = useState("");
-    let history = useHistory();
-  
-    const SearchPage = () => {
-      history.push(`/search/q=${search}`);
-    };
-  
-    useEffect(() => {
-      M.AutoInit();
-    }, []);
-
-    function logInNav() {
-
-      return (
-        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
-          <div class="container-fluid">
-   
-          <button class="navbar-toggler" type="button" data-bs-target="#mynavbar">
-     
-          </button>
-            <div class="collapse navbar-collapse" id="mynavbar">
-              <ul class="navbar-nav me-auto">
-                
-                <li class="nav-item mr-4">
-                <NavLink className="nav-link" to="/meals">Post Meals</NavLink>
-                </li>
-                
-                <li class="nav-item mr-4">
-                <NavLink className="nav-link" to="/meals/add">Add Meals</NavLink>
-                </li>
-                
-                <li class="nav-item mr-4">
-                <NavLink className="nav-link" to="/ingredients/0">Ingredients</NavLink>
-                </li>
-                <li className="nav-item mr-4">
-                <NavLink className="nav-link" to="/categories">Categories</NavLink></li>
-              </ul>
-      
-                <li className="nav-item">
-                <Link className="nav-link" to="/" onClick={logout}>
-                  Log out {currentUser.first_name || currentUser.username}
-                </Link>
-                </li> 
-            </div>
+export default function Navigation({ logout }) {
+  const { currentUser } = useContext(UserContext);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  return (
+    <header>
+      <nav className="shell mast" onClick={e => {
+        if (e.target.closest("a")) setOpen(false);
+      }}>
+        <Link to="/" className="brand">
+          <svg width="38" height="38" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 19a6 6 0 1 1 2-12 8 8 0 0 1 14 0 6 6 0 1 1 2 12v9H7zM7 23h18M16 20v-6m-5 1 1 5m9-5-1 5"/>
+          </svg>Best Chef
+        </Link>
+        <button className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
+        <div id="links" className={open ? "expanded" : ""}>
+          <NavLink exact to="/">Home</NavLink>
+          <NavLink to="/home">Recipes</NavLink>
+          <NavLink to="/random">Surprise me</NavLink>
+          {currentUser && <>
+            <NavLink exact to="/meals">Posts</NavLink>
+            <NavLink to="/meals/add">Add meal</NavLink>
+            <NavLink to="/ingredients/0">Ingredients</NavLink>
+            <NavLink to="/categories">Categories</NavLink>
+          </>}
+          {pathname !== "/" && <Link to="/#search" aria-label="Search recipes"><SearchIcon /></Link>}
+          <div className="account">
+            {currentUser ? <Link to="/" onClick={logout}>Log out {currentUser.first_name || currentUser.username}</Link> : <>
+              <NavLink to="/guestlogin">Guest login</NavLink>
+              <NavLink to="/login">Log in</NavLink>
+              <Link className="btn btn-primary" to="/signup">Sign up</Link>
+            </>}
           </div>
-      </nav> 
-        );
-    }
-
-
-    function logOutNav(){
-        return (
-          <div class="collapse navbar-collapse" id="mynavbar">
-            <ul className="navbar-nav ml-auto">
-            <li className="nav-item mr-4">
-            <NavLink className="nav-link" to="/login">
-                Login
-            </NavLink>
-            </li>
-            <li className="nav-item mr-4">
-            <NavLink className="nav-link" to="/guestlogin">
-            Guest-Login
-            </NavLink>
-            </li>
-            <li className="nav-item mr-4">
-            <NavLink className="nav-link" to="/signup">
-                Sign Up
-            </NavLink>
-            </li>
-        </ul>
-          </div>
-            
-        );
-    }
-
-    return (
-     
-      <nav className="navbar navbar-expand-sm navbar-dark bg-dark">
-        <div className="container-fluid">
-        <NavLink className="navbar-brand" to="/home" > 
-        <img class="homeIcon" src = {homeIcon} alt="home icon" />
-        </NavLink>
-
-        <NavLink className="navbar-brand" to="/random" > 
-        FOOD-RECIPE
-        </NavLink>
-        <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mynavbar">
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <form onSubmit={SearchPage} className="d-flex">
-              <input
-                className="mobile-input input-field"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                type="text"
-                placeholder="Search for a Meal..."
-                style={{ paddingLeft: 30 }}
-            />
-        <button className="btn btn-success"type="submit" >Go!</button>
-        </form>
-    
         </div>
-            {currentUser ? logInNav() : logOutNav()}
       </nav>
-    )
+    </header>
+  );
 }
 
-export default Navigation;
+export function SearchIcon() {
+  return <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>;
+}

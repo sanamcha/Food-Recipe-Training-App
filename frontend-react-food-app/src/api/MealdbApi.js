@@ -40,15 +40,38 @@ const BASE_API = {
         return data;
       };
 
-    const getRandomMeals = async () => {
-        let randMeals = [];
-        while(randMeals.length !== 24){
-            let result = await fetch(BASE_API.randomMeal);
-            let data = await result.json();
-            randMeals.push(data.meals[0]);
-        }        
-        return randMeals;    
-    }
+    //   this code runs slower because it makes 24 API calls to get random meals.
+    // const getRandomMeals = async () => {
+    //     let randMeals = [];
+    //     while(randMeals.length < 24){
+           
+    //         let result = await fetch(BASE_API.randomMeal);
+    //         let data = await result.json();
+    //         randMeals.push(data.meals[0]);
+    //     }        
+    //     return randMeals;    
+    // }
+
+
+    // for faster performance, this code runs only 1 API call to get 24 random meals.
+
+    const getRandomMeals = async (callback) => {
+
+    const requests = Array.from({ length: 24 }, async () => {
+
+        const res = await fetch(BASE_API.randomMeal);
+        const data = await res.json();
+
+        callback(data.meals[0]);
+
+    });
+
+    await Promise.all(requests);
+
+};
+
+    
+
 
     async function getAreas(){
         const result = await fetch(BASE_API.mealAreas);

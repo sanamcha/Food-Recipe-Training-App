@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useContext } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ListGroupItem } from "reactstrap";
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import LikeMeal from "../components/LikeMeal";
 import axios from "axios";
 import EditMealPost from "./EditMealPost";
 import RequestApi from "../api/RequestApi";
@@ -10,7 +10,7 @@ import PostMealCard from "./PostMealCard";
 
 //show list of meals from api
 function PostMealList() {
-  const { id } = useParams()
+
   const [meals, setMeals] = useState([]);
 
 
@@ -44,76 +44,27 @@ const deleteBtn = async (id) => {
   }
 }
 
-    return (
-    
-    <div className="PostMealList">
-      <div className="container">
-      <div clasName="row">
-      <div className="col-sm-8 offset-sm-2 ">
-           
-          {meals.length ? (
-              <div className="PostMealList-list">
-              {meals.map(m => (
-                <div>
-                <PostMealCard 
-                      key={m.id}
-                      id={m.id}
-                      meal={m.meal}
-                      category={m.category}
-                      area={m.area}
-                      instructions={m.instructions}
-                      image={m.image}
-                      youtube={m.youtube} />
-
-              
-                  <Link to={`meals/${m.id}/add`} key={m.id}>
-                    <button className="btn btn-info">Add Reviews</button> 
-                  </Link>  
-
-                  <EditMealPost m={m} key={m.id}/>
-
-                  <button className="btn btn-danger"
-                          onClick={() => deleteBtn(m.id)}>Delete</button>
-                </div>
-                  
-              ))}
-               </div>
-          ) : (
-          <p>No, resuts found..</p>
-          )}
-    
-        </div>
-
-   
-      {/* {meals.map(m =>(
-      <div>
-        <Link to={`/meals/${m.id}`} key={m.id} >
-         <ListGroupItem>
-         
-           {m.meal}   <br></br>  
-           <img src={m.image} alt="meal image"/>             
-         </ListGroupItem>
-     
-        </Link>
-     
-        {/* <Link to={`/reviews`} key={m.id}>View Reviews</Link> */}
-
-
-        {/* <LikePost m={m} />
-        <Link to={`meals/${m.id}/add`} key={m.id}><button className="btn btn-info">Add Reviews</button>  </Link>  */}
-        
-        
-        {/* <EditMealPost m={m} key={m.id}/>
-
-        <button className="btn btn-danger"
-                onClick={() => deleteBtn(m.id)}>Delete</button> */}
-
-          </div>
-       </div>
-     {/* ))}   */}
-    
- </div>
- );
-} 
+  return (
+    <div className="PostMealList container">
+      <div className="col-sm-8 offset-sm-2">
+        {meals.length ? meals.map(m => (
+          <article key={m.id} className="mb-5">
+            <PostMealCard {...m} />
+            <div className="post-actions">
+              <LikeMeal mealId={m.id} />
+              <Link className="btn btn-info" to={`/meals/${m.id}/add`}>
+                Add Reviews
+              </Link>
+              <EditMealPost m={m} />
+              <button className="btn btn-danger" onClick={() => deleteBtn(m.id)}>
+                Delete
+              </button>
+            </div>
+          </article>
+        )) : <p>No meals found.</p>}
+      </div>
+    </div>
+  );
+}
 
 export default PostMealList;
