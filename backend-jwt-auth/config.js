@@ -1,34 +1,10 @@
 "use strict";
-
-// Shared config for application
-
 require("dotenv").config();
-require("colors");
-
-const SECRET_KEY = process.env.SECRET_KEY || "secret-developer12345";
-
-const PORT = +process.env.PORT || 3000;
-
-
-function getDatabaseUri() {
-  return (process.env.NODE_ENV === "test")
-      ? "meal_db_test"
-      : process.env.DATABASE_URL || "meal_db";
+const PORT = Number(process.env.PORT || 3000);
+const production = process.env.NODE_ENV === "production";
+const SECRET_KEY = process.env.SECRET_KEY || (!production && require("crypto").randomBytes(32).toString("hex"));
+if (!SECRET_KEY || (production && !process.env.DATABASE_URL)) {
+  throw new Error("Configure SECRET_KEY and DATABASE_URL in the service environment.");
 }
-
-
 const BCRYPT_WORK_FACTOR = process.env.NODE_ENV === "test" ? 1 : 12;
-
-console.log("meal_db Config:".green);
-console.log("SECRET_KEY:".yellow, SECRET_KEY);
-console.log("PORT:".yellow, PORT.toString());
-console.log("BCRYPT_WORK_FACTOR".yellow, BCRYPT_WORK_FACTOR);
-console.log("Database:".yellow, getDatabaseUri());
-console.log("Server is Running.....");
-
-module.exports = {
-  SECRET_KEY,
-  PORT,
-  BCRYPT_WORK_FACTOR,
-  getDatabaseUri,
-};
+module.exports = { PORT, SECRET_KEY, BCRYPT_WORK_FACTOR };

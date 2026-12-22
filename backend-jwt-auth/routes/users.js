@@ -16,7 +16,7 @@ const router = express.Router();
 
 // POST / { user }  => { user, token }
  
-router.post("/",  ensureLoggedIn, async function (req, res, next) {
+router.post("/",  ensureAdmin, async function (req, res, next) {
   try {
     const validator = jsonschema.validate(req.body, userNewSchema);
     if (!validator.valid) {
@@ -47,7 +47,7 @@ router.get("/",ensureAdmin, async function (req, res, next) {
 
 // GET /[username] => { user }
 
-router.get("/:username",ensureLoggedIn,  async function (req, res, next) {
+router.get("/:username",ensureCorrectUserOrAdmin,  async function (req, res, next) {
   try {
     const user = await User.get(req.params.username);
     return res.json({ user });

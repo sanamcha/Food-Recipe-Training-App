@@ -1,73 +1,26 @@
-import axios from "axios";
-import React , {Fragment, useState } from "react";
+import React, {useState} from "react";
+import RequestApi from "../api/RequestApi";
 
-const EditMealPost = ({ m }) => {
-    const [instructions, setInstructions] = useState([ m.instructions])
-    const [meal, setMeal] = useState([m.meal])
-
-    //edit function
-    const updateInstructions = async (e) => {
-        e.preventDefault();
-        try{
-            
-            const body = {meal, instructions};
-            const response = await axios.put(`http://localhost:3002/meals/${m.id}`, {
-                method: "PUT",
-                headers:{"Content-Type": "application/json"},
-                body: JSON.stringify(body)
-            });
-            console.log(response)
-        } catch(err){
-            console.log(err.message)
-        }
+export default function EditMealPost({m, onSave}) {
+  const [editing, setEditing] = useState(false);
+  const [error, setError] = useState("");
+  async function save(event) {
+    event.preventDefault();
+    const {meal, instructions} = Object.fromEntries(new FormData(event.target));
+    try {
+      const result = await RequestApi.request(`meals/${m.id}`,
+        {meal, instructions, area: m.area, category: m.category}, "patch");
+      onSave(result.meal);
+      setEditing(false);
+    } catch {
+      setError("Could not save changes.");
     }
-    return (
-    <Fragment>
-    
-<button type="button" class="btn btn-warning" data-toggle="modal" data-target={`#id${m.id}`}>
-  Edit
-</button>
-
-
-<div class="modal" id={`id${m.id}`}>
-  <div class="modal-dialog">
-    <div class="modal-content">
-
-     
-      <div class="modal-header">
-        <h4 class="modal-title">Edit</h4>
-        <button type="button" class="close" data-dismiss="modal" 
-                onClick={()=> setInstructions(m.instructions)}
-               >&times;</button>
-       
-      </div>
-
-      <div class="modal-body">
-        <input type="text" 
-            className="form-control" 
-            value={meal} 
-            onChange={e => setMeal(e.target.value)} />
-      </div>
-      <div class="modal-body">
-        <input type="text" 
-            className="form-control" 
-            value={instructions} 
-            onChange={e => setInstructions(e.target.value)} />
-      </div>
-
-      
-      <div class="modal-footer">
-        <button type="button"
-                class="btn btn-warning"  
-                data-dismiss="modal"
-                onClick={e => updateInstructions(e)}>Edit</button>
-      </div>
-
-    </div>
-  </div>
-</div>
-    </Fragment>
-    );
-};
-
-export default EditMealPost;
+  }
+  return editing ? <form onSubmit={save} className="w-100">
+    <label>Meal<input className="form-control" name="meal" defaultValue={m.meal} required maxLength={20}/></label>
+    <textarea aria-label="Instructions" className="form-control" name="instructions" defaultValue={m.instructions} required/>
+    <button className="btn btn-primary">Save</button>
+    <button type="button" className="btn" onClick={() => setEditing(false)}>Cancel</button>
+    <span role="alert">{error}</span>
+  </form> : <button className="btn btn-warning" onClick={() => setEditing(true)}>Edit</button>;
+}

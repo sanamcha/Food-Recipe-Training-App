@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import LikeMeal from "../components/LikeMeal";
-import axios from "axios";
+import UserContext from "../users/UserContext";
 import EditMealPost from "./EditMealPost";
 import RequestApi from "../api/RequestApi";
 
@@ -11,38 +11,25 @@ import PostMealCard from "./PostMealCard";
 //show list of meals from api
 function PostMealList() {
 
-  const [meals, setMeals] = useState([]);
-
+  const {currentUser} = useContext(UserContext);
+  const [meals, setMeals] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-     function getMealOnLoad() {
-      console.debug("getMealOnLoad=",getMealOnLoad)
-      mealRes();
-    }
-    getMealOnLoad();
+    RequestApi.getMeals().then(setMeals).catch(() => setError("Could not load posts. Please refresh."));
   }, []);
 
-  async function mealRes(id) {
-    let meals = await RequestApi.getMeals(id);
-    setMeals(meals);
+  async function deleteBtn(id) {
+    try {
+      await RequestApi.request(`meals/${id}`, {}, "delete");
+      setMeals(items => items.filter(m => m.id !== id));
+    } catch {
+      setError("Could not delete this meal.");
+    }
   }
 
-
-  if (!meals) return <h1>Loading....</h1>
-
-
-const deleteBtn = async (id) => {
-  try{
-    const deleteBtn = await axios.delete(`http://localhost:3002/meals/${id}`, {
-      method:"DELETE"
-    });
-    setMeals(meals.filter(m => m.id !== id))
-    console.log(deleteBtn)
-    
-  }catch(err){
-    console.log(err.message)
-  }
-}
+  if (error) return <p role="alert">{error}</p>;
+  if (!meals) return <p>Loading posts…</p>;
 
   return (
     <div className="PostMealList container">
@@ -55,10 +42,12 @@ const deleteBtn = async (id) => {
               <Link className="btn btn-info" to={`/meals/${m.id}/add`}>
                 Add Reviews
               </Link>
-              <EditMealPost m={m} />
+              {currentUser && (currentUser.isAdmin || currentUser.username === m.username) && <>
+              <EditMealPost m={m} onSave={meal => setMeals(items => items.map(item =>
+                item.id === m.id ? {...item, ...meal} : item))} />
               <button className="btn btn-danger" onClick={() => deleteBtn(m.id)}>
                 Delete
-              </button>
+              </button></> }
             </div>
           </article>
         )) : <p>No meals found.</p>}

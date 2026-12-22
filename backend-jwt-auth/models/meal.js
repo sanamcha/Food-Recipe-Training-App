@@ -15,8 +15,8 @@ class Meal {
             area,
             instructions,
             image,
-            youtube )
-           VALUES ($1, $2, $3, $4, $5, $6)
+            youtube, username )
+           VALUES ($1, $2, $3, $4, $5, $6, $7)
            RETURNING 
            meal, category, area,
            instructions, image, youtube`,
@@ -27,7 +27,7 @@ class Meal {
           data.area,
           data.instructions,
           data.image,
-          data.youtube ]);
+          data.youtube, data.username ]);
     let meal = result.rows[0];
 
     return meal;
@@ -46,7 +46,7 @@ class Meal {
                   area,
                   instructions,
                   image,
-                  youtube
+                  youtube, username
                  
          
             FROM meals
@@ -132,7 +132,7 @@ class Meal {
   // Update meal data with `data`.
   
 
-  static async update(id, data) {
+  static async update(id, data, user) {
     const { setCols, values } = sqlForPartialUpdate(
         data,
         {});
@@ -140,7 +140,7 @@ class Meal {
 
     const querySql = `UPDATE meals 
                       SET ${setCols} 
-                      WHERE id = ${idVarIdx} 
+                      WHERE id = ${idVarIdx} AND (username = $${values.length + 2} OR $${values.length + 3})
                       RETURNING 
                       id,
                       meal,
@@ -148,9 +148,9 @@ class Meal {
                       area,
                       instructions,
                       image,
-                      youtube
+                      youtube, username
                       `;
-    const result = await db.query(querySql, [...values, id]);
+    const result = await db.query(querySql, [...values, id, user.username, user.isAdmin]);
     const meal = result.rows[0];
 
     if (!meal) throw new NotFoundError(`No meal: ${id}`);
@@ -161,12 +161,12 @@ class Meal {
   // Delete given meal from database; returns undefined.
   
 
-  static async remove(id) {
+  static async remove(id, user) {
     const result = await db.query(
           `DELETE
            FROM meals
-           WHERE id = $1
-           RETURNING id`, [id]);
+           WHERE id = $1 AND (username = $2 OR $3)
+           RETURNING id`, [id, user.username, user.isAdmin]);
     const meal = result.rows[0];
 
     if (!meal) throw new NotFoundError(`No meal: ${id}`);

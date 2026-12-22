@@ -101,8 +101,7 @@ useEffect(() => {
 //handle for add more meals/recipe
 async function add(addData) {
   try {
-    let token = await RequestApi.add(addData);
-    setToken(token);
+    await RequestApi.add(addData);
     return { success: true };
   } catch (errors) {
     console.error("post meal failed", errors);
@@ -113,8 +112,7 @@ async function add(addData) {
 //to add review for meals
 async function addReviews(addData) {
   try {
-    let token = await RequestApi.addReview(addData);
-    setToken(token);
+    await RequestApi.addReview(addData);
     return { success: true };
   } catch (errors) {
     console.error("add review fail", errors);

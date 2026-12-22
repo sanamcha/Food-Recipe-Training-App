@@ -16,10 +16,12 @@ const router = express.Router({ mergeParams: true });
 
 // POST / { review } => { review }
 
-router.post("/", async function (req, res, next) {
+router.post("/", ensureLoggedIn, async function (req, res, next) {
+  try {
 
-    const review = await Review.create(req.body);
+    const review = await Review.create({...req.body, username: res.locals.user.username});
     return res.status(201).json({ review });
+  } catch (err) { return next(err); }
 
 });
 

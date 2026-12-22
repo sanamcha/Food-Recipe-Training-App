@@ -60,7 +60,7 @@ function Router({ login, signup, meals, setMeals, add, reviews, addReviews }) {
                 </Route>
 
                 <Route exact path="/guestlogin">
-                    <GuestLoginForm login={login} />
+                    <GuestLoginForm signup={signup} />
                 </Route>
 
                 <Route exact path="/signup">

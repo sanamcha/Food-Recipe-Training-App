@@ -21,7 +21,7 @@ const router = express.Router({ mergeParams: true });
  
 
 
-router.post("/",  async function (req, res, next) {
+router.post("/", ensureLoggedIn, async function (req, res, next) {
   try {
     const validator = jsonschema.validate(req.body, mealNewSchema);
     if (!validator.valid) {
@@ -29,7 +29,7 @@ router.post("/",  async function (req, res, next) {
       throw new BadRequestError(errs);
     }
 
-    const meal = await Meal.create(req.body);
+    const meal = await Meal.create({...req.body, username: res.locals.user.username});
     return res.status(201).json({ meal });
   } catch (err) {
     return next(err);
@@ -73,9 +73,9 @@ router.get("/:id",  async function (req, res, next) {
 });
 
 //post reviews on meal id
-router.post("/:id/reviews", async function(req, res, next) {
+router.post("/:id/reviews", ensureLoggedIn, async function(req, res, next) {
   try {
-    const newReview = await Review.create(req.body)
+    const newReview = await Review.create({review: req.body.review, username: res.locals.user.username, meal_id: req.params.id})
     return res.json({ newReview })
   } catch(err) {
     return next(err);
@@ -122,7 +122,7 @@ router.get("/:category", async function (req, res, next) {
 // PATCH /[mealId]  => { meal }
 
 
-router.patch("/:id",  async function (req, res, next) {
+router.patch("/:id", ensureLoggedIn, async function (req, res, next) {
   try {
     const validator = jsonschema.validate(req.body, mealUpdateSchema);
     if (!validator.valid) {
@@ -130,7 +130,7 @@ router.patch("/:id",  async function (req, res, next) {
       throw new BadRequestError(errs);
     }
 
-    const meal = await Meal.update(req.params.id, req.body);
+    const meal = await Meal.update(req.params.id, req.body, res.locals.user);
     return res.json({ meal });
   } catch (err) {
     return next(err);
@@ -160,9 +160,9 @@ router.put("/unlike/:id", ensureLoggedIn, setLike(false));
 
 // DELETE /  =>  { deleted: id }
 
-router.delete("/:id", async function (req, res, next) {
+router.delete("/:id", ensureLoggedIn, async function (req, res, next) {
   try {
-    await Meal.remove(req.params.id);
+    await Meal.remove(req.params.id, res.locals.user);
     return res.json({ deleted: +req.params.id });
   } catch (err) {
     return next(err);

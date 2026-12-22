@@ -17,7 +17,8 @@ const morgan = require("morgan");
 
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: process.env.FRONTEND_URL || "http://localhost:3001" }));
+app.get("/health", (req, res) => res.json({status: "OK"}));
 app.use(express.json());
 app.use(morgan("tiny"));
 app.use(authenticateJWT);
@@ -39,7 +40,7 @@ app.use(function (req, res, next) {
 app.use(function (err, req, res, next) {
   if (process.env.NODE_ENV !== "test") console.error(err.stack);
   const status = err.status || 500;
-  const message = err.message;
+  const message = status >= 500 ? "Server error" : err.message;
 
   return res.status(status).json({
     error: { message, status },
